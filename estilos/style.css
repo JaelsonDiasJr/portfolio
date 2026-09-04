@@ -31,6 +31,8 @@ header{
   display: flex;
   justify-content: flex-end;
   align-content: center;
+  position: sticky;
+  top: 0;
 }
 
 #menu ul{
@@ -54,12 +56,16 @@ header{
 }
 
 main{
-  
+  display: grid;
+  grid-template-columns: auto 90% auto;
 }
 
 section#ficha{
   background-color: var(--fundo-card);
   padding: 10px;
+  margin-top: 10px;
+  border-radius: 9px;
+  grid-column: 2;
 }
 
 #ficha img.foto{
@@ -101,4 +107,191 @@ div#social a{
   margin-top: 10px;
   text-decoration: none;
   color: var(--destaque);
+  transition: color 0.4s;
+}
+
+div#social a:hover{
+  color: var(--destaque-inverso);
+  transition: color 0.2s;
+}
+
+section#detalhes{
+  grid-column: 2;
+}
+
+article{
+  background-color: var(--fundo-card);
+  padding: 10px;
+  border-radius: 9px;
+  margin-top: 10px;
+}
+
+article h2 {
+  color: var(--destaque);
+  margin-bottom: 20px;
+}
+
+#skill-container{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+}
+
+#skill-container .info{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#skill-container .nome {
+  font-weight: bold;
+  color: var(--texto);
+}
+
+#skill-container .porcent {
+  font-weight: bold;
+  color: var(--destaque);
+}
+
+#skill-container .barra {
+  width: 100%;
+  height: 8px;
+  background-color: var(--fundo-principal);
+  border-radius: 5px;
+}
+
+#skill-container .progresso {
+  height: 100%;
+  border-radius: 5px;
+  background-color: var(--destaque-inverso);
+}
+
+#formacao-container{
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 15px;
+}
+
+#formacao-container .curso {
+  background-color: var(--fundo-principal);
+  border-radius: 11px;
+  border-left: 5px solid var(--destaque-inverso);
+  padding-left: 15px;
+  transition: border-left-width 0.4s, border-color 0.4s;
+}
+
+#formacao-container .curso:hover{
+  border-left-width: 15px;
+  border-color: var(--destaque);
+  cursor: pointer;
+}
+
+#formacao-container .periodo {
+  font-size: 0.8em;
+  font-weight: bold;
+  color: var(--texto);
+}
+
+#formacao-container .instituicao{
+  font-size: 1.1em;
+  color: var(--destaque-inverso);
+}
+
+#formacao-container .titulacao{
+  font-size: 0.9em;
+}
+
+#projeto-container{
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 20px;
+}
+
+#projeto-container .projeto {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background-color: var(--fundo-principal);
+  padding: 10px;
+  border-radius: 9px;
+  border-left: 5px solid var(--destaque-inverso);
+  transition: border-left-width 0.4s, border-color 0.5s;
+}
+
+#projeto-container .projeto:hover {
+  border-color: var(--destaque);
+  border-left-width: 15px;
+  cursor: pointer;
+}
+
+#projeto-container .foto{
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+#projeto-container .titulo{
+  font-size: 1.1em;
+  color: var(--destaque);
+}
+
+#projeto-container .periodo{
+  font-weight: bold;
+  color: var(--texto);
+}
+
+#projeto-container .descricao{
+  font-size: 0.9em;
+}
+
+#projeto-container p {
+  font-size: 0.9em;
+  color: var(--texto);
+}
+
+footer{
+  background-color: var(--destaque);
+  color: var(--texto-inverso);
+  text-align: center;
+  padding: 10px;
+  margin-top: 10px;
+  font-size: small;
+}
+
+@media screen and (min-width: 700px) {
+
+  main{
+
+  }
+
+  section#ficha{
+
+  }
+
+  section#detalhes{
+    
+  }
+
+  #skill-container{
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #projeto-container .projeto {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+  }
+
+  #projeto-container .info {
+    max-width: 70%;
+  }
+
+  #projeto-container .foto {
+    max-width: 30%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: px;
+  }
+
 }

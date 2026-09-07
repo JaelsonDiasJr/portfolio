@@ -15,6 +15,15 @@
   --fundo-card: #ffffff;
 }
 
+body.escuro{
+  --fundo-principal: #222222;
+  --texto: #e0e0e0;
+  --texto-inverso: #333333;
+  --destaque: #ff5522;
+  --destaque-inverso: #a73917;
+  --fundo-card: #444444;
+}
+
 body{
   width: 100%;
   height: 100%;
@@ -22,12 +31,13 @@ body{
   line-height: 1.5em;
   background-color: var(--fundo-principal);
   color:var(--texto);
+  transition: background-color 0.5s, color 0.5s;
 }
 
 header{
   background-color: var(--destaque);
   color: var(--texto);
-  padding:9px;
+  padding:7px;
   display: flex;
   justify-content: flex-end;
   align-content: center;
@@ -78,15 +88,14 @@ section#ficha{
   outline: 5px solid var(--destaque);
   display: block;
   margin: auto;
-  margin-bottom: 15px;
+  margin-bottom: px;
 }
 
 section#ficha h1 {
   color: var(--destaque);
-  margin: 15px ;
+  margin: 12px ;
   font-size: 1.6em;
   text-align: center;
-  
 }
 
 section#ficha p{
@@ -216,6 +225,7 @@ article h2 {
   border-radius: 9px;
   border-left: 5px solid var(--destaque-inverso);
   transition: border-left-width 0.4s, border-color 0.5s;
+  max-height: auto;
 }
 
 #projeto-container .projeto:hover {
@@ -229,7 +239,7 @@ article h2 {
   aspect-ratio: 16/9;
   object-fit: cover;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: 10px;
 }
 
 #projeto-container .titulo{
@@ -253,25 +263,28 @@ article h2 {
 
 footer{
   background-color: var(--destaque);
-  color: var(--texto-inverso);
+  color: white;
   text-align: center;
-  padding: 10px;
-  margin-top: 10px;
-  font-size: small;
+  margin-top: 5px;
+  font-size: 0.7em;
 }
 
 @media screen and (min-width: 700px) {
 
   main{
-
+    grid-template-columns: auto 300px 1fr auto;
+    gap: 10px;
   }
 
   section#ficha{
-
+    grid-column: 2/3;
+    height: fit-content;
+    position: sticky;
+    top: 51px;
   }
 
   section#detalhes{
-    
+    grid-column: 3/4;
   }
 
   #skill-container{
@@ -285,6 +298,9 @@ footer{
 
   #projeto-container .info {
     max-width: 70%;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
   }
 
   #projeto-container .foto {
